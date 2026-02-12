@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>닥터팔레트 CRM 템플릿 매니저</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="bg-white border-b sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+                    <i data-lucide="message-square" class="text-white w-5 h-5"></i>
+                </div>
+                <h1 class="text-xl font-bold text-gray-800 tracking-tight">Dr.Palette <span class="text-indigo-600 font-medium text-sm">CRM Helper</span></h1>
+            </div>
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-gray-600 items-center">
+                <div class="relative guide-trigger-wrap">
+                    <button type="button" id="guide-trigger" class="hover:text-indigo-600 flex items-center gap-1" aria-expanded="false" aria-haspopup="true">
+                        템플릿 가이드
+                        <i data-lucide="chevron-down" class="w-4 h-4 transition-transform guide-chevron"></i>
+                    </button>
+                    <div id="guide-popover" class="guide-popover hidden" role="dialog" aria-label="템플릿 가이드">
+                        <div class="guide-popover-inner">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
+                                <h3 class="font-bold text-gray-900 flex items-center gap-2">
+                                    <i data-lucide="book-open" class="w-4 h-4 text-indigo-600"></i>
+                                    템플릿 가이드
+                                </h3>
+                                <button type="button" id="guide-close" class="p-1 rounded-lg hover:bg-gray-100 text-gray-500" aria-label="가이드 닫기">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="guide-body space-y-4 text-sm text-gray-700">
+                                <section>
+                                    <h4 class="font-semibold text-gray-900 mb-1">사용 방법</h4>
+                                    <p>원하는 문구 카드에서 <strong>문구 복사하기</strong>를 누른 뒤, 발송할 CRM·문자 시스템에 붙여넣기 하세요. {환자명}, {예약일시} 등 변수만 실제 정보로 바꿔 사용하면 됩니다.</p>
+                                </section>
+                                <section class="pt-2">
+                                    <a href="https://medibloc.notion.site/0cac21cd85b841839f7d78c29f8fde43" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-700 font-medium">
+                                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                                        Medibloc 가이드에서 자세히 보기
+                                    </a>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative timing-trigger-wrap">
+                    <button type="button" id="timing-trigger" class="hover:text-indigo-600 flex items-center gap-1" aria-expanded="false" aria-haspopup="true">
+                        자동발송 시점 추천
+                        <i data-lucide="chevron-down" class="w-4 h-4 transition-transform timing-chevron"></i>
+                    </button>
+                    <div id="timing-popover" class="guide-popover timing-popover hidden" role="dialog" aria-label="자동발송 시점 추천">
+                        <div class="guide-popover-inner">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
+                                <h3 class="font-bold text-gray-900 flex items-center gap-2">
+                                    <i data-lucide="calendar-clock" class="w-4 h-4 text-indigo-600"></i>
+                                    내원율 UP · 추천 발송 시점
+                                </h3>
+                                <button type="button" id="timing-close" class="p-1 rounded-lg hover:bg-gray-100 text-gray-500" aria-label="닫기">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-gray-500 mb-4">평균적으로 아래 시점에 문자를 보내면 노쇼 감소·내원률 개선에 도움이 됩니다.</p>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex gap-3 p-3 rounded-xl bg-indigo-50 border border-indigo-100">
+                                    <span class="shrink-0 w-12 font-bold text-indigo-600">D-7</span>
+                                    <div>
+                                        <span class="font-semibold text-gray-900">예약 확정 · 첫 리마인더</span>
+                                        <p class="text-gray-600 mt-0.5">예약일 7일 전, 오전 발송 권장. 예약을 상기시키고 준비할 시간을 줍니다.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3 p-3 rounded-xl bg-amber-50 border border-amber-100">
+                                    <span class="shrink-0 w-12 font-bold text-amber-700">D-3</span>
+                                    <div>
+                                        <span class="font-semibold text-gray-900">준비사항 안내</span>
+                                        <p class="text-gray-600 mt-0.5">3일 전 발송. 시술 전 주의사항, 당일 준비(화장 X, 세안 등)를 안내하면 이탈이 줄어듭니다.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3 p-3 rounded-xl bg-green-50 border border-green-100">
+                                    <span class="shrink-0 w-12 font-bold text-green-700">D-1</span>
+                                    <div>
+                                        <span class="font-semibold text-gray-900">최종 리마인더</span>
+                                        <p class="text-gray-600 mt-0.5">전날 오후~저녁 발송. “내일 O시 예약”으로 한 번 더 확인하면 당일 내원률이 올라갑니다.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3 p-3 rounded-xl bg-sky-50 border border-sky-100">
+                                    <span class="shrink-0 w-12 font-bold text-sky-700">D-day</span>
+                                    <div>
+                                        <span class="font-semibold text-gray-900">당일 오전 확인</span>
+                                        <p class="text-gray-600 mt-0.5">당일 아침(오전) 발송. 시간·장소·준비사항을 짧게 재안내하면 노쇼가 크게 줄어드는 편입니다.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3 p-3 rounded-xl bg-gray-50 border border-gray-200">
+                                    <span class="shrink-0 w-12 font-bold text-gray-600">시술 후</span>
+                                    <div>
+                                        <span class="font-semibold text-gray-900">사후 안내 · 재방문 유도</span>
+                                        <p class="text-gray-600 mt-0.5">시술 당일~다음날: 사후 주의사항. 2주 후: 효과 확인·재방문 권유 시 발송 시 효과적입니다.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <section class="mb-12 text-center">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">환자의 마음을 움직이는 한 문장</h2>
+            <p class="text-gray-600 mb-8">상황에 맞는 최적의 문구를 찾아 복사해서 사용하세요.</p>
+            <div class="max-w-2xl mx-auto relative">
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5"></i>
+                <input type="text" id="search-input" placeholder="예약 안내, 레이저·보톡스·필러 시술 문구 검색" 
+                       class="w-full pl-12 pr-4 py-4 rounded-2xl border-none shadow-lg focus:ring-2 focus:ring-indigo-500 outline-none text-lg">
+            </div>
+        </section>
+
+        <div class="flex flex-col md:flex-row gap-8">
+            <aside class="w-full md:w-64 shrink-0 space-y-8">
+                <div>
+                    <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="filter" class="w-4 h-4 text-indigo-600"></i> 진료 과목
+                    </h3>
+                    <div class="space-y-2 text-gray-600 filter-department">
+                        <label class="flex items-center gap-2 cursor-pointer hover:text-indigo-600"><input type="radio" name="department" value="" checked class="rounded-full text-indigo-600"> 전체</label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:text-indigo-600"><input type="radio" name="department" value="피부/성형" class="rounded-full text-indigo-600"> 피부/성형</label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:text-indigo-600"><input type="radio" name="department" value="공통" class="rounded-full text-indigo-600"> 공통</label>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i> 상황별
+                    </h3>
+                    <div class="space-y-2 text-gray-600 filter-category">
+                        <label class="flex items-center gap-2 cursor-pointer hover:text-indigo-600"><input type="radio" name="category" value="" checked class="rounded-full text-indigo-600"> 전체</label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:text-indigo-600"><input type="radio" name="category" value="예약 안내" class="rounded-full text-indigo-600"> 예약 안내</label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:text-indigo-600"><input type="radio" name="category" value="사후 관리" class="rounded-full text-indigo-600"> 사후 관리</label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:text-indigo-600"><input type="radio" name="category" value="시술 전 안내" class="rounded-full text-indigo-600"> 시술 전 안내</label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:text-indigo-600"><input type="radio" name="category" value="재방문 안내" class="rounded-full text-indigo-600"> 재방문 안내</label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:text-indigo-600"><input type="radio" name="category" value="감사 메시지" class="rounded-full text-indigo-600"> 감사 메시지</label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:text-indigo-600"><input type="radio" name="category" value="공지/휴진" class="rounded-full text-indigo-600"> 공지/휴진</label>
+                        <label class="flex items-center gap-2 cursor-pointer hover:text-indigo-600"><input type="radio" name="category" value="처방·투약" class="rounded-full text-indigo-600"> 처방·투약</label>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6" id="template-grid">
+                <!-- 예약 안내 -->
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="예약 안내" data-department="공통">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-indigo-50 text-indigo-600 text-xs font-bold px-2.5 py-1 rounded">예약 안내</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[공통] 예약 확정 안내</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-2">{환자명}님, {예약일시} 예약이 확정되었습니다. 변경 사항이 있으시면 미리 연락 부탁드립니다.</p>
+                    <button onclick="copyText('text-2')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="예약 안내" data-department="피부/성형">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-indigo-50 text-indigo-600 text-xs font-bold px-2.5 py-1 rounded">예약 안내</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[피부과] 시술 예약 리마인더</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-3">{환자명}님, 내일 {예약일시} 시술 예약이 있습니다. 시술 전 세안만 부드럽게 해 주시고 화장은 피해 주세요.</p>
+                    <button onclick="copyText('text-3')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="예약 안내" data-department="공통">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-indigo-50 text-indigo-600 text-xs font-bold px-2.5 py-1 rounded">예약 안내</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[공통] D-1 예약 당일 리마인더</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-4">안녕하세요 {환자명}님, 오늘 {예약일시} 예약으로 안내드렸습니다. 당일 준비사항 확인하시고 방문 부탁드립니다.</p>
+                    <button onclick="copyText('text-4')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+
+                <!-- 사후 관리 -->
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="사후 관리" data-department="피부/성형">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-green-50 text-green-600 text-xs font-bold px-2.5 py-1 rounded">사후 관리</span>
+                        <span class="text-gray-400 text-xs">LMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[피부과] 레이저 시술 후 주의사항</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-5">{환자명}님, 시술 당일 세안은 가볍게 해주시고 일주일간 사우나나 음주는 피해주시는 것이 좋습니다.</p>
+                    <button onclick="copyText('text-5')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="사후 관리" data-department="피부/성형">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-green-50 text-green-600 text-xs font-bold px-2.5 py-1 rounded">사후 관리</span>
+                        <span class="text-gray-400 text-xs">LMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[피부과] 보톡스/필러 시술 후 안내</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-8">{환자명}님, 당일 6시간 정도 주사 부위 마사지·과도한 운동·사우나를 피해 주세요. 멍이나 부기가 있을 수 있으며, 수일 내 가라앉습니다.</p>
+                    <button onclick="copyText('text-8')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+
+                <!-- 시술 전 안내 -->
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="시술 전 안내" data-department="공통">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-amber-50 text-amber-600 text-xs font-bold px-2.5 py-1 rounded">시술 전 안내</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[공통] 시술 전 준비사항</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-9">{환자명}님, 예약일 전날 충분히 주무시고 당일 가벼운 식사만 하시거나 안내에 따라 공복 부탁드립니다. 복용 중인 약이 있으면 미리 알려 주세요.</p>
+                    <button onclick="copyText('text-9')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="시술 전 안내" data-department="피부/성형">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-amber-50 text-amber-600 text-xs font-bold px-2.5 py-1 rounded">시술 전 안내</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[피부과] 레이저 시술 전 주의사항</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-10">{환자명}님, 시술 당일 화장은 하지 말아 주시고, 일주일 전부터 피부 자극이 큰 시술·태닝은 피해 주시기 바랍니다.</p>
+                    <button onclick="copyText('text-10')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <!-- 재방문 안내 -->
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="재방문 안내" data-department="공통">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-sky-50 text-sky-600 text-xs font-bold px-2.5 py-1 rounded">재방문 안내</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[공통] 정기 검진 재방문 안내</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-12">{환자명}님, 이번에도 내원해 주셔서 감사합니다. 다음 정기 검진은 약 {재방문기간} 후를 권장드립니다. 예약은 전화 또는 문자로 부탁드립니다.</p>
+                    <button onclick="copyText('text-12')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="재방문 안내" data-department="피부/성형">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-sky-50 text-sky-600 text-xs font-bold px-2.5 py-1 rounded">재방문 안내</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[피부과] 시술 효과 확인 재방문</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-13">{환자명}님, 시술 후 약 2주가 지나면 효과를 확인하기 좋습니다. 상태 보시고 재방문 일정 조율해 주시면 감사하겠습니다.</p>
+                    <button onclick="copyText('text-13')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+
+                <!-- 감사 메시지 -->
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="감사 메시지" data-department="공통">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-rose-50 text-rose-600 text-xs font-bold px-2.5 py-1 rounded">감사 메시지</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[공통] 내원 감사</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-14">{환자명}님, 오늘도 방문해 주셔서 감사합니다. 불편하신 점 있으시면 언제든 연락 주세요. 좋은 하루 되세요.</p>
+                    <button onclick="copyText('text-14')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="감사 메시지" data-department="공통">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-rose-50 text-rose-600 text-xs font-bold px-2.5 py-1 rounded">감사 메시지</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[공통] 리뷰 요청 (완곡)</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-15">{환자명}님, 내원해 주셔서 감사합니다. 만족스러우셨다면 한 줄 후기만 부탁드려도 될까요? 소중한 의견이 큰 힘이 됩니다.</p>
+                    <button onclick="copyText('text-15')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+
+                <!-- 공지/휴진 -->
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="공지/휴진" data-department="공통">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2.5 py-1 rounded">공지/휴진</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[공통] 휴진 안내</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-16">안녕하세요. {휴진일} 휴진으로 인해 예약이 불가합니다. 급한 일은 당일 연락처로 문의 부탁드립니다.</p>
+                    <button onclick="copyText('text-16')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="공지/휴진" data-department="공통">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2.5 py-1 rounded">공지/휴진</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[공통] 예약 변경/취소 안내</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-17">{환자명}님, 예약 변경 또는 취소를 원하시면 {변경마감일} 전까지 연락 부탁드립니다. 새 일정으로 재안내해 드리겠습니다.</p>
+                    <button onclick="copyText('text-17')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+
+                <!-- 처방·투약 -->
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="처방·투약" data-department="공통">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-violet-50 text-violet-600 text-xs font-bold px-2.5 py-1 rounded">처방·투약</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[공통] 처방 전달 안내</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-18">{환자명}님, 처방전 발급 완료되었습니다. {약국명}에서 수령 가능하며, 복용법은 약봉지 또는 약국 안내에 따라 주시면 됩니다.</p>
+                    <button onclick="copyText('text-18')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="처방·투약" data-department="공통">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-violet-50 text-violet-600 text-xs font-bold px-2.5 py-1 rounded">처방·투약</span>
+                        <span class="text-gray-400 text-xs">LMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[공통] 복용법 안내</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-19">{환자명}님, 처방된 약은 식후 30분에 1일 3회 복용해 주세요. 알레르기나 이상 반응이 있으면 즉시 연락 부탁드립니다.</p>
+                    <button onclick="copyText('text-19')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+
+                <!-- 피부/성형 추가 문구 -->
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="예약 안내" data-department="피부/성형">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-indigo-50 text-indigo-600 text-xs font-bold px-2.5 py-1 rounded">예약 안내</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[피부/성형] 상담·시술 예약 확정</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-20">{환자명}님, {예약일시} 상담(시술) 예약 확정되었습니다. 당일 화장은 최소화해 주시고, 시술 부위는 세안만 부드럽게 해 주세요.</p>
+                    <button onclick="copyText('text-20')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="시술 전 안내" data-department="피부/성형">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-amber-50 text-amber-600 text-xs font-bold px-2.5 py-1 rounded">시술 전 안내</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[피부과] 필링·케미컬 필링 전 주의</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-21">{환자명}님, 시술 1주 전부터 과도한 각질 제거·태닝·자외선 노출을 피해 주세요. 당일 화장 없이 내원해 주시면 됩니다.</p>
+                    <button onclick="copyText('text-21')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="사후 관리" data-department="피부/성형">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-green-50 text-green-600 text-xs font-bold px-2.5 py-1 rounded">사후 관리</span>
+                        <span class="text-gray-400 text-xs">LMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[피부과] 필링·각질 시술 후 주의사항</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-22">{환자명}님, 시술 후 1주일간 자외선 차단·사우나·과도한 마사지를 피해 주세요. 따가움·홍조는 수일 내 호전되며, 이상 시 연락 부탁드립니다.</p>
+                    <button onclick="copyText('text-22')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="사후 관리" data-department="피부/성형">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-green-50 text-green-600 text-xs font-bold px-2.5 py-1 rounded">사후 관리</span>
+                        <span class="text-gray-400 text-xs">LMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[피부과] 리프팅·슈링크 시술 후 안내</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-23">{환자명}님, 당일 사우나·격한 운동·주사 부위 마사지는 피해 주세요. 가벼운 부기나 따끔함은 2~3일 내 나아지며, 효과는 시술 후 2~4주부터 나타날 수 있습니다.</p>
+                    <button onclick="copyText('text-23')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="사후 관리" data-department="피부/성형">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-green-50 text-green-600 text-xs font-bold px-2.5 py-1 rounded">사후 관리</span>
+                        <span class="text-gray-400 text-xs">LMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[피부과] 레이저 토닝·피그먼트 후 주의</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-24">{환자명}님, 시술 후 1주일간 자외선 차단·사우나·화장품 도포는 안내에 따라 해 주세요. 살짝 따끔하거나 붉어질 수 있으며, 며칠 내 정상적으로 가라앉습니다.</p>
+                    <button onclick="copyText('text-24')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="사후 관리" data-department="피부/성형">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-green-50 text-green-600 text-xs font-bold px-2.5 py-1 rounded">사후 관리</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[피부과] 스킨부스터·하이드라 시술 후</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-25">{환자명}님, 당일 6~12시간 정도 시술 부위 세안·화장을 피해 주세요. 가벼운 붉음·침침함은 자연스럽게 사라지며, 자외선 차단만 꼭 지켜 주세요.</p>
+                    <button onclick="copyText('text-25')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <div class="template-card bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow" data-category="재방문 안내" data-department="피부/성형">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-sky-50 text-sky-600 text-xs font-bold px-2.5 py-1 rounded">재방문 안내</span>
+                        <span class="text-gray-400 text-xs">SMS</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 mb-2">[피부과] 시술 후 재방문·팔로업 안내</h4>
+                    <p class="template-text text-gray-600 text-sm leading-relaxed mb-6 bg-gray-50 p-3 rounded-lg border border-dashed border-gray-200" id="text-26">{환자명}님, 시술 후 약 2~4주 뒤 재방문하시면 효과 확인과 추가 케어 안내를 드립니다. 편하신 날짜로 예약만 잡아 주세요.</p>
+                    <button onclick="copyText('text-26')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2"><i data-lucide="copy" class="w-4 h-4"></i> 문구 복사하기</button>
+                </div>
+                <p id="no-results" class="hidden col-span-full text-center text-gray-500 py-12">해당하는 문구가 없습니다. 검색어나 필터를 바꿔 보세요.</p>
+            </section>
+        </div>
+    </main>
+
+    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-full opacity-0 transition-opacity pointer-events-none shadow-2xl">
+        복사되었습니다!
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

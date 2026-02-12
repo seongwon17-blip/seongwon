@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Pretendard', sans-serif;
+    background-color: #f8fafc;
+}
+
+/* 템플릿 가이드 팝오버 */
+.guide-trigger-wrap {
+    position: relative;
+}
+
+.guide-popover {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 0.5rem;
+    min-width: 320px;
+    max-width: 400px;
+    max-height: min(85vh, 520px);
+    z-index: 50;
+    animation: guideFadeIn 0.2s ease-out;
+}
+
+.guide-popover-inner {
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid #e5e7eb;
+    padding: 1.25rem;
+    max-height: min(80vh, 480px);
+    overflow-y: auto;
+}
+
+.guide-popover.hidden {
+    display: none;
+}
+
+.guide-popover:not(.hidden) {
+    display: block;
+}
+
+.guide-popover .guide-body code {
+    font-size: 0.8em;
+}
+
+.guide-trigger-wrap[data-open="true"] .guide-chevron,
+.timing-trigger-wrap[data-open="true"] .timing-chevron {
+    transform: rotate(180deg);
+}
+
+.timing-popover {
+    min-width: 340px;
+    max-width: 420px;
+}
+
+@keyframes guideFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
